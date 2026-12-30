@@ -19,7 +19,7 @@ SupplyLens AI predicts late-delivery risk, forecasts weekly product demand and p
 
 ## 📊 Dataset
 
-**DataCo Supply Chain Dataset**: 180,519 rows and 53 columns. The delay target is `Late_delivery_risk`.
+**DataCo Supply Chain Dataset**: 180,519 rows and 53 columns.
 
 ---
 
@@ -37,18 +37,6 @@ Data is split by order timestamp: about 80% for training and the most recent 20%
 ### Models
 Logistic Regression, Random Forest, XGBoost and LightGBM were compared. A Random Forest was selected. The differences between tree models were small.
 
-### Threshold
-The threshold is chosen on validation data: the highest recall with precision of at least 0.75. Current value: **TBD**
-
-### Test performance
-
-| Metric | Result |
-| --- | ---: |
-| Accuracy | TBD |
-| Precision | TBD |
-| Recall | TBD |
-| F1 | TBD |
-| ROC-AUC | TBD |
 
 ---
 
@@ -93,8 +81,8 @@ supplylens-ai/
 │   └── evaluate.py        # Agent checks
 ├── frontend.py            # Prediction screen
 ├── notebooks/
-├── data/                  # Not in Git
-├── models/                # Not in Git
+├── data/                  
+├── models/               
 ├── Dockerfile
 ├── requirements.txt
 └── README.md
@@ -145,16 +133,7 @@ docker run --env-file .env -p 8000:8000 -p 8501:8501 -p 8502:8502 supplylens-ai
 
 ---
 
-## ⚠️ Limitations
 
-- Historical data only, with no live integration.
-- No stock data, so no reorder recommendations.
-- Risk scores are not checked for calibration.
-- The risk model appears to depend heavily on shipping mode.
-- Demand forecast error is much higher on the test period.
-- Agent testing is limited to a small set of questions.
-
----
 
 ## 🛣️ Future Work
 
